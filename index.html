@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Wanted Leaders</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:        #faf7f2;
+      --cream-dark:   #f2ede4;
+      --indigo:       #4a4580;
+      --indigo-light: #ebebf8;
+      --indigo-mid:   #7b76b8;
+      --rose:         #c8556a;
+      --rose-light:   #fdeef1;
+      --amber:        #d4873a;
+      --amber-light:  #fef3e6;
+      --text-dark:    #1e1b2e;
+      --text-mid:     #6b6680;
+      --text-soft:    #b0abbb;
+      --border-soft:  rgba(74,69,128,0.1);
+      --border-mid:   rgba(74,69,128,0.18);
+      --border-strong:rgba(74,69,128,0.32);
+      --radius-sm:    6px;
+      --radius-md:    10px;
+      --radius-lg:    16px;
+      --radius-xl:    22px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 2.5rem;
+      background: var(--cream);
+      border-bottom: 1px solid var(--border-soft);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.3px;
+      color: var(--indigo);
+    }
+
+    .nav-logo span { color: var(--rose); }
+
+    .nav-links { display: flex; gap: 4px; list-style: none; }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-mid);
+      text-decoration: none;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 6px 14px;
+      border-radius: 99px;
+      transition: all 0.2s;
+    }
+
+    .nav-links a:hover { background: var(--indigo-light); color: var(--indigo); }
+    .nav-links a.active { background: var(--indigo); color: #fff; }
+
+    /* HERO */
+    .hero {
+      padding: 5.5rem 2.5rem 4rem;
+      text-align: center;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(74,69,128,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--rose);
+      background: var(--rose-light);
+      border: 1px solid rgba(200,85,106,0.2);
+      padding: 4px 14px;
+      border-radius: 99px;
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 58px;
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 1.25rem;
+      color: var(--text-dark);
+    }
+
+    .hero-title em { font-style: italic; color: var(--indigo); }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--text-mid);
+      font-weight: 300;
+      max-width: 400px;
+      margin: 0 auto 3rem;
+      line-height: 1.7;
+    }
+
+    .hero-stats {
+      display: inline-flex;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .stat { text-align: center; padding: 1.1rem 2.5rem; position: relative; }
+
+    .stat + .stat::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 20%; bottom: 20%;
+      width: 1px;
+      background: var(--border-soft);
+    }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 500;
+      line-height: 1;
+      margin-bottom: 3px;
+      color: var(--indigo);
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    /* SECTIONS */
+    .page-section { display: none; }
+    .page-section.visible { display: block; }
+
+    section.content {
+      padding: 3rem 2.5rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      color: var(--text-dark);
+    }
+
+    .section-pill {
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--indigo-mid);
+      background: var(--indigo-light);
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+
+    .section-line { flex: 1; height: 1px; background: var(--border-soft); }
+
+    /* GALLERY */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .photo-card {
+      background: var(--cream-dark);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(74,69,128,0.1);
+    }
+
+    .photo-card.tall { grid-row: span 2; }
+
+    .photo-placeholder {
+      width: 100%;
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--text-soft);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .photo-placeholder:hover { background: rgba(74,69,128,0.05); }
+    .photo-card.tall .photo-placeholder { aspect-ratio: unset; height: 100%; min-height: 280px; }
+
+    .photo-placeholder svg { width: 26px; height: 26px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+    .photo-placeholder input[type="file"] { display: none; }
+
+    .photo-placeholder label {
+      font-size: 11px;
+      color: var(--indigo-mid);
+      cursor: pointer;
+      border: 1px solid rgba(74,69,128,0.25);
+      padding: 5px 14px;
+      border-radius: 99px;
+      background: var(--indigo-light);
+      transition: background 0.2s;
+    }
+
+    .photo-placeholder label:hover { background: #dddaf5; }
+
+    .photo-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-card.tall .photo-img { min-height: 280px; }
+
+    .photo-label {
+      padding: 10px 14px;
+      background: #fff;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .photo-label p { font-size: 13px; font-weight: 500; color: var(--text-dark); }
+    .photo-label span { font-size: 11px; color: var(--text-soft); }
+
+    .add-photo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      padding: 9px 20px;
+      border: 1px solid var(--border-mid);
+      border-radius: 99px;
+      background: #fff;
+      color: var(--indigo);
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      margin-top: 1.25rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .add-photo-btn:hover { background: var(--indigo-light); border-color: var(--indigo-mid); }
+
+    /* TIMELINE */
+    .timeline { position: relative; padding-left: 2.25rem; }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 9px; top: 12px; bottom: 12px;
+      width: 1px;
+      background: linear-gradient(to bottom, #ebebf8, #fdeef1, #fef3e6);
+    }
+
+    .timeline-item { position: relative; margin-bottom: 2rem; }
+
+    .timeline-dot {
+      position: absolute;
+      left: -1.9rem; top: 8px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+    }
+
+    .tl-indigo .timeline-dot { background: var(--indigo); box-shadow: 0 0 0 1.5px var(--indigo); }
+    .tl-rose   .timeline-dot { background: var(--rose);   box-shadow: 0 0 0 1.5px var(--rose); }
+    .tl-amber  .timeline-dot { background: var(--amber);  box-shadow: 0 0 0 1.5px var(--amber); }
+    .tl-indigo .timeline-date { color: var(--indigo-mid); }
+    .tl-rose   .timeline-date { color: var(--rose); }
+    .tl-amber  .timeline-date { color: var(--amber); }
+
+    .timeline-date {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .timeline-card {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.5rem;
+      transition: box-shadow 0.2s;
+    }
+
+    .timeline-card:hover { box-shadow: 0 4px 16px rgba(74,69,128,0.08); }
+    .timeline-card h4 { font-size: 15px; font-weight: 500; margin-bottom: 6px; color: var(--text-dark); }
+    .timeline-card p { font-size: 13px; color: var(--text-mid); line-height: 1.7; }
+
+    .tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .tag { font-size: 11px; padding: 3px 10px; border-radius: 99px; font-weight: 400; border: 1px solid; }
+    .tag-indigo { background: var(--indigo-light); color: var(--indigo); border-color: rgba(74,69,128,0.2); }
+    .tag-rose   { background: var(--rose-light);   color: var(--rose);   border-color: rgba(200,85,106,0.2); }
+    .tag-amber  { background: var(--amber-light);  color: var(--amber);  border-color: rgba(212,135,58,0.2); }
+
+    .add-memory-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      padding: 9px 20px;
+      border: 1px solid var(--border-mid);
+      border-radius: 99px;
+      background: #fff;
+      color: var(--indigo);
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      margin-top: 0.5rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .add-memory-btn:hover { background: var(--indigo-light); border-color: var(--indigo-mid); }
+
+    /* FRIENDS */
+    .friends-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .friend-card {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1rem 1.25rem;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .friend-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+
+    .friend-card.fc-indigo::before { background: var(--indigo); }
+    .friend-card.fc-rose::before   { background: var(--rose); }
+    .friend-card.fc-amber::before  { background: var(--amber); }
+
+    .friend-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(74,69,128,0.1);
+      border-color: var(--border-mid);
+    }
+
+    .friend-avatar {
+      width: 54px; height: 54px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      font-size: 15px;
+    }
+
+    .friend-name { font-size: 14px; font-weight: 500; margin-bottom: 3px; color: var(--text-dark); }
+    .friend-role { font-size: 11px; color: var(--text-soft); }
+
+    .friend-since {
+      font-size: 10px;
+      color: var(--text-soft);
+      margin-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 8px;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2.5rem;
+      border-top: 1px solid var(--border-soft);
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-top: 2rem;
+    }
+
+    footer span { color: var(--rose); }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(30,27,46,0.5);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      width: 440px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 24px 60px rgba(30,27,46,0.15);
+    }
+
+    .modal-head { display: flex; align-items: center; gap: 10px; margin-bottom: 1.5rem; }
+
+    .modal-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+
+    .modal h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--text-dark);
+    }
+
+    .modal label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-soft);
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    .modal input, .modal textarea, .modal select {
+      width: 100%;
+      padding: 9px 14px;
+      border: 1px solid var(--border-mid);
+      border-radius: var(--radius-md);
+      background: var(--cream);
+      color: var(--text-dark);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      margin-bottom: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .modal input:focus, .modal textarea:focus, .modal select:focus { border-color: var(--indigo-mid); }
+    .modal textarea { resize: vertical; min-height: 80px; }
+
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 0.5rem; }
+
+    .btn-cancel {
+      padding: 9px 18px;
+      border: 1px solid var(--border-mid);
+      border-radius: 99px;
+      background: transparent;
+      color: var(--text-mid);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-cancel:hover { background: var(--cream-dark); }
+
+    .btn-save {
+      padding: 9px 20px;
+      border: none;
+      border-radius: 99px;
+      background: var(--indigo);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-save:hover { background: #3a3668; }
+
+    @media (max-width: 700px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .friends-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-title { font-size: 38px; }
+      nav { padding: 1rem 1.25rem; }
+      section.content { padding: 2rem 1.25rem; }
+      .hero-stats .stat { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">wanted leaders <span>✦</span></div>
+    <ul class="nav-links">
+      <li><a class="active" onclick="showSection('gallery', this)">Gallery</a></li>
+      <li><a onclick="showSection('timeline', this)">Memories</a></li>
+      <li><a onclick="showSection('friends', this)">Friends</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-badge">The Wanted Leaders · Est. 2019</div>
+    <h1 class="hero-title">The <em>Wanted Leaders</em><br>since day one</h1>
+    <p class="hero-sub">A gang of misfits, troublemakers and lifers. Our stories, our laughs, our people — bound together for good.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num" id="stat-friends">16</div>
+        <div class="stat-label">Friends</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="stat-photos">5</div>
+        <div class="stat-label">Photos</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="stat-memories">4</div>
+        <div class="stat-label">Memories</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <div class="page-section visible" id="gallery">
+    <section class="content">
+      <div class="section-header">
+        <h2 class="section-title">Photo gallery</h2>
+        <span class="section-pill">Click to upload</span>
+        <div class="section-line"></div>
+      </div>
+      <div class="gallery-grid" id="gallery-grid">
+
+        <div class="photo-card tall" id="slot-0">
+          <img class="photo-img" src="images/IMG-20240329-WA0149-01.jpeg" alt="The Wanted Leaders"/>
+          <div class="photo-label"><p>The gang</p><span>March 2024</span></div>
+        </div>
+
+        <div class="photo-card" id="slot-1">
+          <img class="photo-img" src="images/IMG-20240329-WA0319-01.jpeg" alt="The Wanted Leaders"/>
+          <div class="photo-label"><p>Together again</p><span>March 2024</span></div>
+        </div>
+
+        <div class="photo-card" id="slot-2">
+          <img class="photo-img" src="images/IMG-20240831-WA0026.jpg" alt="The Wanted Leaders"/>
+          <div class="photo-label"><p>Good times</p><span>August 2024</span></div>
+        </div>
+
+        <div class="photo-card" id="slot-3">
+          <img class="photo-img" src="images/IMG-20250830-WA0049.jpg" alt="The Wanted Leaders"/>
+          <div class="photo-label"><p>Latest meet-up</p><span>August 2025</span></div>
+        </div>
+
+        <div class="photo-card" id="slot-4">
+          <img class="photo-img" src="images/IMG-20220723-WA0015.jpg" alt="The Wanted Leaders"/>
+          <div class="photo-label"><p>Throwback</p><span>July 2022</span></div>
+        </div>
+
+      </div>
+      <button class="add-photo-btn" onclick="addPhotoSlot()">+ Add another photo</button>
+    </section>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="page-section" id="timeline">
+    <section class="content">
+      <div class="section-header">
+        <h2 class="section-title">Our memories</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="timeline" id="timeline-list">
+
+        <div class="timeline-item tl-indigo">
+          <div class="timeline-dot"></div>
+          <p class="timeline-date">March 2024</p>
+          <div class="timeline-card">
+            <h4>Monsoon trek to Kodaikanal</h4>
+            <p>Eight of us, two tents, zero mobile signal — the best 48 hours of the year. Ravi got lost for 20 minutes and claimed it was on purpose.</p>
+            <div class="tags">
+              <span class="tag tag-indigo">Travel</span>
+              <span class="tag tag-indigo">Adventure</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item tl-rose">
+          <div class="timeline-dot"></div>
+          <p class="timeline-date">December 2023</p>
+          <div class="timeline-card">
+            <h4>Priya &amp; Karthik's engagement</h4>
+            <p>We cried, laughed, danced till 2 AM. The whole crew showed up for one of our own. A night none of us will forget.</p>
+            <div class="tags">
+              <span class="tag tag-rose">Celebration</span>
+              <span class="tag tag-rose">Milestone</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item tl-amber">
+          <div class="timeline-dot"></div>
+          <p class="timeline-date">August 2022</p>
+          <div class="timeline-card">
+            <h4>The legendary Ooty road trip</h4>
+            <p>One car, seven people, and a playlist that somehow had only one good song. We still quote things that were said on this drive.</p>
+            <div class="tags">
+              <span class="tag tag-amber">Road trip</span>
+              <span class="tag tag-amber">Chaos</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item tl-indigo">
+          <div class="timeline-dot"></div>
+          <p class="timeline-date">June 2019</p>
+          <div class="timeline-card">
+            <h4>Where it all began</h4>
+            <p>First day at college. A random table at the canteen. Strangers who somehow clicked. The rest is this website.</p>
+            <div class="tags">
+              <span class="tag tag-indigo">Origin story</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <button class="add-memory-btn" onclick="openMemoryModal()">+ Add a memory</button>
+    </section>
+  </div>
+
+  <!-- FRIENDS -->
+  <div class="page-section" id="friends">
+    <section class="content">
+      <div class="section-header">
+        <h2 class="section-title">The leaders</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="friends-grid" id="friends-grid">
+
+        <div class="friend-card fc-indigo">
+          <div class="friend-avatar" style="background:#ebebf8;color:#4a4580;">RI</div>
+          <div class="friend-name">Rijan</div>
+          <div class="friend-role">Wanted leader</div>
+          <div class="friend-since">Founding member</div>
+        </div>
+
+        <div class="friend-card fc-rose">
+          <div class="friend-avatar" style="background:#fdeef1;color:#c8556a;">RN</div>
+          <div class="friend-name">Rino</div>
+          <div class="friend-role">Wanted leader</div>
+          <div class="friend-since">Founding member</div>
+        </div>
+
+        <div class="friend-card fc-amber">
+          <div class="friend-avatar" style="background:#fef3e6;color:#d4873a;">SA</div>
+          <div class="friend-name">Sajay</div>
+          <div class="friend-role">Wanted leader</div>
+          <div class="friend-since">Founding member</div>
+        </div>
+
+        <div class="friend-card fc-indigo">
+          <div class="friend-avatar" style="background:#ebebf8;color:#4a4580;">RE</div>
+          <div class="friend-name">Reno</div>
+          <div class="friend-role">Wanted leader</div>
+          <div class="friend-since">Founding member</div>
+        </div>
+
+        <div class="friend-card fc-rose">
+          <div class="friend-avatar" style="background:#fdeef1;color:#c8556a;">HE</div>
+          <div class="friend-name">Hemi</div>
+          <div class="friend-role">Wanted leader</div>
+          <div class="friend-since">Founding member</div>
+        </div>
+
+        <div class="friend-card fc-amber">
+          <div class="friend-avatar" style="background:#fef3e6;color:#d4873a;">GO</div>
+          <div class="friend-name">Godwin</div>
+          <div class="friend-role">Wanted leader</div>
+          <div class="friend-since">Founding member</div>
+        </div>
+
+        <div class="friend-card fc-indigo">
+          <div class="friend-avatar" style="background:#ebebf8;color:#4a4580;">OS</div>
+          <div class="friend-name">Osan</div>
+          <div class="friend-role">Wanted leader</div>
+          <div class="friend-since">Founding member</div>
+        </div>
+
+        <div class="friend-card fc-rose">
+          <div class="friend-avatar" style="background:#fdeef1;color:#c8556a;">RO</div>
+          <div class="friend-name">Roshan</div>
+          <div class="friend-role">Wanted leader</div>
+          <div class="friend-since">Founding member</div>
+        </div>
+
+        <div class="friend-card fc-amber">
+          <div class="friend-avatar" style="background:#fef3e6;color:#d4873a;">KE</div>
+          <div class="friend-name">Kebans</div>
+          <div class="friend-role">Wanted leader</div>
+          <div class="friend-since">Founding member</div>
+        </div>
+
+        <div class="friend-card fc-indigo">
+          <div class="friend-avatar" style="background:#ebebf8;color:#4a4580;">RA</div>
+          <div class="friend-name">Rayon</div>
+          <div class="friend-role">Wanted leader</div>
+          <div class="friend-since">Founding member</div>
+        </div>
+
+        <div class="friend-card fc-rose">
+          <div class="friend-avatar" style="background:#fdeef1;color:#c8556a;">RY</div>
+          <div class="friend-name">Riyas</div>
+          <div class="friend-role">Wanted leader</div>
+          <div class="friend-since">Founding member</div>
+        </div>
+
+        <div class="friend-card fc-amber">
+          <div class="friend-avatar" style="background:#fef3e6;color:#d4873a;">JO</div>
+          <div class="friend-name">Joe</div>
+          <div class="friend-role">Wanted leader</div>
+          <div class="friend-since">Founding member</div>
+        </div>
+
+        <div class="friend-card fc-indigo">
+          <div class="friend-avatar" style="background:#ebebf8;color:#4a4580;">KB</div>
+          <div class="friend-name">Kebis</div>
+          <div class="friend-role">Wanted leader</div>
+          <div class="friend-since">Founding member</div>
+        </div>
+
+        <div class="friend-card fc-rose">
+          <div class="friend-avatar" style="background:#fdeef1;color:#c8556a;">BE</div>
+          <div class="friend-name">Beniston</div>
+          <div class="friend-role">Wanted leader</div>
+          <div class="friend-since">Founding member</div>
+        </div>
+
+        <div class="friend-card fc-amber">
+          <div class="friend-avatar" style="background:#fef3e6;color:#d4873a;">BS</div>
+          <div class="friend-name">Brainston</div>
+          <div class="friend-role">Wanted leader</div>
+          <div class="friend-since">Founding member</div>
+        </div>
+
+        <div class="friend-card fc-indigo">
+          <div class="friend-avatar" style="background:#ebebf8;color:#4a4580;">BR</div>
+          <div class="friend-name">Brian</div>
+          <div class="friend-role">Wanted leader</div>
+          <div class="friend-since">Founding member</div>
+        </div>
+
+        <div class="friend-card" id="add-friend-card"
+             style="border-style:dashed;cursor:pointer;border-color:rgba(74,69,128,0.18);"
+             onclick="openFriendModal()">
+          <div class="friend-avatar" style="background:#f2ede4;color:#b0abbb;font-size:22px;">+</div>
+          <div class="friend-name" style="color:#b0abbb;">Add friend</div>
+          <div class="friend-role" style="color:#b0abbb;">—</div>
+          <div class="friend-since">&nbsp;</div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <footer>made with <span>♥</span> for the gang &nbsp;·&nbsp; the wanted leaders © 2025</footer>
+
+  <!-- MEMORY MODAL -->
+  <div class="modal-overlay" id="memory-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-icon" style="background:#ebebf8;color:#4a4580;">✦</div>
+        <h3>Add a memory</h3>
+      </div>
+      <label>Date</label>
+      <input type="text" id="m-date" placeholder="e.g. August 2024"/>
+      <label>Title</label>
+      <input type="text" id="m-title" placeholder="e.g. Surprise birthday for Anu"/>
+      <label>Story</label>
+      <textarea id="m-story" placeholder="What happened? Make it vivid..."></textarea>
+      <label>Tags (comma separated)</label>
+      <input type="text" id="m-tags" placeholder="e.g. Celebration, Food"/>
+      <label>Color theme</label>
+      <select id="m-color">
+        <option value="indigo">Indigo</option>
+        <option value="rose">Rose</option>
+        <option value="amber">Amber</option>
+      </select>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeMemoryModal()">Cancel</button>
+        <button class="btn-save" onclick="saveMemory()">Save memory</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRIEND MODAL -->
+  <div class="modal-overlay" id="friend-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-icon" style="background:#fdeef1;color:#c8556a;">✦</div>
+        <h3>Add a friend</h3>
+      </div>
+      <label>Name</label>
+      <input type="text" id="f-name" placeholder="e.g. Meera S."/>
+      <label>Role in the group</label>
+      <input type="text" id="f-role" placeholder="e.g. The peacemaker"/>
+      <label>Friends since</label>
+      <input type="text" id="f-since" placeholder="e.g. 2021"/>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeFriendModal()">Cancel</button>
+        <button class="btn-save" onclick="saveFriend()">Add to crew</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showSection(id, el) {
+      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('visible'));
+      document.getElementById(id).classList.add('visible');
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+      el.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    let photoCount = 5, slotCount = 5;
+
+    function triggerUpload(id) {
+      document.querySelector('#slot-' + id + ' input[type="file"]').click();
+    }
+
+    function handlePhoto(event, slotId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const card = document.getElementById('slot-' + slotId);
+        const ph = card.querySelector('.photo-placeholder');
+        if (ph) ph.remove();
+        let img = card.querySelector('img');
+        if (!img) {
+          img = document.createElement('img');
+          img.className = 'photo-img';
+          card.insertBefore(img, card.querySelector('.photo-label'));
+        }
+        img.src = e.target.result;
+        photoCount++;
+        document.getElementById('stat-photos').textContent = photoCount;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function addPhotoSlot() {
+      const grid = document.getElementById('gallery-grid');
+      const id = slotCount;
+      const card = document.createElement('div');
+      card.className = 'photo-card';
+      card.id = 'slot-' + id;
+      card.innerHTML = `
+        <div class="photo-placeholder" onclick="triggerUpload(${id})">
+          <svg viewBox="0 0 24 24" style="width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <input type="file" accept="image/*" onchange="handlePhoto(event,${id})"/>
+          <label onclick="event.stopPropagation(); triggerUpload(${id})">Add photo</label>
+        </div>
+        <div class="photo-label"><p>New memory</p><span>Add a caption</span></div>
+      `;
+      grid.appendChild(card);
+      slotCount++;
+    }
+
+    function openMemoryModal()  { document.getElementById('memory-modal').classList.add('open'); }
+    function closeMemoryModal() {
+      document.getElementById('memory-modal').classList.remove('open');
+      ['m-date','m-title','m-story','m-tags'].forEach(id => document.getElementById(id).value = '');
+    }
+
+    function saveMemory() {
+      const date  = document.getElementById('m-date').value.trim();
+      const title = document.getElementById('m-title').value.trim();
+      const story = document.getElementById('m-story').value.trim();
+      const tags  = document.getElementById('m-tags').value.trim();
+      const color = document.getElementById('m-color').value;
+      if (!title) { alert('Please add a title.'); return; }
+
+      const tagsHtml = tags
+        ? tags.split(',').map(t => `<span class="tag tag-${color}">${t.trim()}</span>`).join('')
+        : '';
+
+      const item = document.createElement('div');
+      item.className = `timeline-item tl-${color}`;
+      item.innerHTML = `
+        <div class="timeline-dot"></div>
+        <p class="timeline-date">${date || 'Recently'}</p>
+        <div class="timeline-card">
+          <h4>${title}</h4>
+          <p>${story || ''}</p>
+          ${tagsHtml ? `<div class="tags">${tagsHtml}</div>` : ''}
+        </div>
+      `;
+
+      document.getElementById('timeline-list').insertBefore(item, document.getElementById('timeline-list').firstChild);
+      document.getElementById('stat-memories').textContent =
+        parseInt(document.getElementById('stat-memories').textContent) + 1;
+      closeMemoryModal();
+    }
+
+    const colorCycle = ['indigo','rose','amber'];
+    const avatarStyles = {
+      indigo: ['#ebebf8','#4a4580'],
+      rose:   ['#fdeef1','#c8556a'],
+      amber:  ['#fef3e6','#d4873a']
+    };
+    let friendCount = 16;
+
+    function openFriendModal()  { document.getElementById('friend-modal').classList.add('open'); }
+    function closeFriendModal() {
+      document.getElementById('friend-modal').classList.remove('open');
+      ['f-name','f-role','f-since'].forEach(id => document.getElementById(id).value = '');
+    }
+
+    function saveFriend() {
+      const name  = document.getElementById('f-name').value.trim();
+      const role  = document.getElementById('f-role').value.trim();
+      const since = document.getElementById('f-since').value.trim();
+      if (!name) { alert('Please enter a name.'); return; }
+
+      const initials = name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2);
+      const color = colorCycle[friendCount % 3];
+      const [bg, fg] = avatarStyles[color];
+
+      const card = document.createElement('div');
+      card.className = `friend-card fc-${color}`;
+      card.innerHTML = `
+        <div class="friend-avatar" style="background:${bg};color:${fg};">${initials}</div>
+        <div class="friend-name">${name}</div>
+        <div class="friend-role">${role || '—'}</div>
+        <div class="friend-since">${since ? 'Friends since ' + since : '&nbsp;'}</div>
+      `;
+
+      document.getElementById('friends-grid').insertBefore(card, document.getElementById('add-friend-card'));
+      friendCount++;
+      document.getElementById('stat-friends').textContent = friendCount;
+      closeFriendModal();
+    }
+
+    document.querySelectorAll('.modal-overlay').forEach(o =>
+      o.addEventListener('click', e => { if (e.target === o) o.classList.remove('open'); })
+    );
+  </script>
+</body>
+</html>
